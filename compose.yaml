@@ -1,0 +1,21 @@
+services:
+  inspection:
+    build: .
+    ports: ["127.0.0.1:8765:8765"]
+    volumes:
+      - ./raw:/qc/raw:ro
+      - ./golden:/qc/golden:ro
+      - ./runtime:/qc/runtime
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8765/health')"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    profiles: [monitor]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports: ["127.0.0.1:9090:9090"]
+

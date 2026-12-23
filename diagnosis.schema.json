@@ -1,0 +1,92 @@
+{
+  "properties": {
+    "inspection_id": {
+      "title": "Inspection Id",
+      "type": "string"
+    },
+    "product_info": {
+      "additionalProperties": true,
+      "title": "Product Info",
+      "type": "object"
+    },
+    "inspection_summary": {
+      "title": "Inspection Summary",
+      "type": "string"
+    },
+    "quality_level": {
+      "enum": [
+        "OK",
+        "NG",
+        "REVIEW"
+      ],
+      "title": "Quality Level",
+      "type": "string"
+    },
+    "visual_findings": {
+      "items": {},
+      "title": "Visual Findings",
+      "type": "array"
+    },
+    "measurement_findings": {
+      "items": {},
+      "title": "Measurement Findings",
+      "type": "array"
+    },
+    "audio_findings": {
+      "items": {},
+      "title": "Audio Findings",
+      "type": "array"
+    },
+    "fusion_result": {
+      "additionalProperties": true,
+      "title": "Fusion Result",
+      "type": "object"
+    },
+    "possible_causes": {
+      "items": {},
+      "title": "Possible Causes",
+      "type": "array"
+    },
+    "evidence_sources": {
+      "items": {},
+      "title": "Evidence Sources",
+      "type": "array"
+    },
+    "confidence_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Confidence Score"
+    },
+    "handling_suggestion": {
+      "title": "Handling Suggestion",
+      "type": "string"
+    },
+    "review_required": {
+      "title": "Review Required",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "inspection_id",
+    "product_info",
+    "inspection_summary",
+    "quality_level",
+    "visual_findings",
+    "measurement_findings",
+    "audio_findings",
+    "fusion_result",
+    "possible_causes",
+    "evidence_sources",
+    "confidence_score",
+    "handling_suggestion",
+    "review_required"
+  ],
+  "title": "Report",
+  "type": "object"
+}

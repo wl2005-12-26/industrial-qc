@@ -1,0 +1,16 @@
+torch==2.9.1
+torchvision==0.24.1
+opencv-python>=4.10
+numpy>=1.26,<2.3
+scipy==1.15.3
+fastapi==0.115.12
+uvicorn>=0.32
+pydantic==2.11.7
+ultralytics>=8.3,<9
+requests>=2.32
+transformers==4.53.3
+huggingface-hub==0.34.4
+tokenizers==0.21.4
+safetensors==0.5.3
+PyYAML>=6
+
