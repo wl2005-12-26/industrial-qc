@@ -98,6 +98,30 @@ PASS <inspection_id> 200 px / 20 mm / REVIEW
 
 ## 配置数据与权重
 
+### 自动下载与配置
+
+安装上面的项目依赖后，先阅读下表中的来源许可。MVTec AD 仅限非商业用途，Casting 适用 CC BY-NC-ND 4.0，MIMII 适用 CC BY-SA 4.0。请仅选择有权使用的数据。脚本直接从原站获取文件，仓库不托管原始数据。
+
+在已激活的虚拟环境中运行 [setup_data.py](setup_data.py)。使用上文 Windows 环境时可将 `python` 换成 `.\.venv\Scripts\python.exe`，Linux / macOS 可换成 `.venv/bin/python`。
+
+```bash
+# 配置四项数据和螺丝模型所需的 Wide ResNet50-2 骨干权重
+python setup_data.py
+
+# 或者按需选择，可组合 pcb、screw、casting、pump
+python setup_data.py pcb pump
+
+# 只检查选定任务，不联网
+python setup_data.py --check pcb pump
+```
+
+- 数据放入 `raw/`，前端测试样本清单写入 `golden/`。水泵通过 HTTP 分段读取 6 dB 包中 id_00 的前 24 条正常和前 14 条异常录音，按录音编号能否被 3 整除划出 13 条测试样本。PCB 使用官方划分。已生成 D01 清单可跳过 `pcb_manifest.py`。
+- 已有任务目录和清单会保留。检查失败时先备份并移走提示中对应的不完整目录或旧清单，再重跑该任务。旧版小样本与官方完整划分可能不同。没有预测分数的样本清单仅供浏览和推理，复算评测前请按下表训练。
+- 若下载受限、需要登录或服务器不支持分段读取，从下表来源手动下载对应原包，放入 `raw/cache/` 后重跑。文件名分别为 `pcb.zip`（DeepPCB master 源码 ZIP）、`screw.tar.xz`、`casting.zip` 和 `6_dB_pump.zip`（完整包约 7.66 GB）。损坏的缓存包请自行移走。螺丝骨干权重可从 [PyTorch](https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth) 下载到下表位置，脚本会验证 SHA256。
+- **运行检测还需任务权重。** 从 [GitHub Releases](https://github.com/wl2005-12-26/industrial-qc/releases/tag/v1.0.0) 按需下载并解压到项目根目录。螺丝骨干校验通过后无需重复下载。铸件模型需要自行训练，融合任务还需声音模型。可选的 SmolVLM 需单独配置。运行 `python app.py` 后刷新工作台，在「模型验证」选择任务和样本。
+
+### 数据布局与训练
+
 各任务独立。先核对资源许可并自行获取数据与可信权重。训练脚本在项目根目录运行，会写入模型和评测结果，请先备份；更换权重后重启服务。
 
 | 任务与来源 | 本地布局 | 脚本顺序 |
